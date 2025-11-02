@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Bisnis Keuangan</title>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+        html { scroll-behavior: smooth; }
+
+        .sub-header { background: #2a2a2a; padding: 15px 0; color: #fff; font-size: 14px; }
+        .sub-header a { color: #fff; text-decoration: none; }
+        .sub-header a:hover { color: #ff589e; }
+        .left-info { list-style: none; margin: 0; }
+        .left-info li { display: inline-block; margin-right: 20px; }
+        .right-icons { list-style: none; float: right; margin: 0; }
+        .right-icons li { display: inline-block; margin-left: 15px; }
+
+        header { background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 999; }
+        .navbar { padding: 20px 0; }
+        .navbar-brand h2 { color: #2a2a2a; margin: 0; font-weight: 700; }
+        .nav-link { color: #2a2a2a !important; font-weight: 500; margin: 0 15px; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { color: #4070f4 !important; }
+
+        .main-banner { background: linear-gradient(rgba(42,42,42,0.8), rgba(42,42,42,0.8)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920') center/cover; min-height: 600px; display: flex; align-items: center; color: #fff; text-align: center; }
+        .text-content h6 { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; }
+        .text-content h4 { font-size: 42px; font-weight: 700; margin-bottom: 20px; line-height: 1.4; }
+        .text-content p { font-size: 16px; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .filled-button { background: #4070f4; color: #fff; padding: 12px 30px; border-radius: 25px; text-decoration: none; display: inline-block; transition: 0.3s; }
+        .filled-button:hover { background: #2c5dd8; color: #fff; text-decoration: none; }
+
+        section { padding: 80px 0; }
+        .section-heading { text-align: center; margin-bottom: 50px; }
+        .section-heading h2 { font-size: 36px; font-weight: 700; color: #2a2a2a; }
+        .section-heading h2 em { color: #4070f4; font-style: normal; }
+        .section-heading span { color: #777; font-size: 16px; display: block; margin-top: 10px; }
+
+        .service-item { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 30px; transition: 0.3s; }
+        .service-item:hover { transform: translateY(-10px); }
+        .service-item img { width: 100%; height: 250px; object-fit: cover; }
+        .down-content { padding: 30px; }
+        .down-content h4 { font-size: 22px; font-weight: 600; margin-bottom: 15px; }
+        .down-content p { color: #777; margin-bottom: 20px; }
+
+        .fun-facts { background: linear-gradient(rgba(64,112,244,0.95), rgba(64,112,244,0.95)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920') center/cover; color: #fff; }
+        .count-area-content { text-align: center; margin-bottom: 30px; }
+        .count-digit { font-size: 48px; font-weight: 700; margin-bottom: 10px; }
+        .count-title { font-size: 18px; }
+
+        .more-info { background: #f7f7f7; }
+        .left-image img { width: 100%; border-radius: 10px; }
+
+        .contact-information { background: #f7f7f7; }
+        .contact-item { text-align: center; padding: 30px; background: #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .contact-item i { font-size: 36px; color: #4070f4; margin-bottom: 15px; }
+        .contact-item h4 { font-size: 20px; font-weight: 600; margin-bottom: 15px; }
+        .contact-item p { color: #777; font-size: 14px; margin-bottom: 15px; }
+        .contact-item a { color: #4070f4; text-decoration: none; font-weight: 600; }
+
+        footer { background: #2a2a2a; color: #fff; padding: 60px 0 30px; }
+        footer h4 { font-size: 20px; font-weight: 600; margin-bottom: 20px; }
+        footer p, footer a { color: #aaa; font-size: 14px; }
+        footer a:hover { color: #4070f4; text-decoration: none; }
+        .sub-footer { background: #1a1a1a; color: #777; padding: 20px 0; text-align: center; font-size: 14px; }
+
+        .alert { margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="sub-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    <ul class="left-info">
+                        <li><a href="#"><i class="fa fa-clock-o"></i> Sen-Jum 09:00-17:00</a></li>
+                        <li><a href="#"><i class="fa fa-phone"></i> 0821-8800-1234</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <ul class="right-icons">
+                        <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                        <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                        <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+                        <li><a href="#"><i class="fa fa-behance"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="{{ url_for('index') }}"><h2>Bisnis Keuangan</h2></a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive">
+                    <span class="navbar-toggler-icon">☰</span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item"><a class="nav-link active" href="#home">Beranda</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#services">Layanan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('order') }}">Form Lamaran Kerja</a></li>
+                        {% if user %}
+                            {% if user.role == 'admin' %}
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin') }}">Admin</a></li>
+                            {% endif %}
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}">Logout ({{ user.fullname }})</a></li>
+                        {% else %}
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'info' if category == 'info' else 'danger' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="main-banner" id="home">
+        <div class="container">
+            <div class="text-content">
+                <h6>kami siap membantu anda</h6>
+                <h4>Analisis Keuangan<br>& Konsultasi</h4>
+                <p>Kami adalah perusahaan konsultan keuangan terpercaya dengan pengalaman lebih dari 20 tahun dalam industri. Tim profesional kami terdiri dari ahli keuangan, akuntan bersertifikat, dan analis pasar yang berpengalaman.</p>
+                <a href="{{ url_for('order') }}" class="filled-button">Lamar Sekarang</a>
+            </div>
+        </div>
+    </div>
+
+    <section id="services">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Layanan <em>Keuangan</em></h2>
+                <span>Solusi keuangan terpadu untuk bisnis Anda</span>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="service-item">
+                        <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=800" alt="Mata Uang Digital">
+                        <div class="down-content">
+                            <h4>Mata Uang Digital</h4>
+                            <p>Layanan konsultasi dan manajemen investasi mata uang digital untuk mengoptimalkan portofolio Anda.</p>
+                            <a href="#" class="filled-button">Selengkapnya</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-item">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800" alt="Analisis Pasar">
+                        <div class="down-content">
+                            <h4>Analisis Pasar</h4>
+                            <p>Analisis mendalam tentang tren pasar dan peluang investasi untuk keputusan bisnis yang lebih baik.</p>
+                            <a href="#" class="filled-button">Selengkapnya</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-item">
+                        <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?w=800" alt="Data Historis">
+                        <div class="down-content">
+                            <h4>Data Historis</h4>
+                            <p>Akses ke data historis lengkap untuk analisis dan perencanaan strategi keuangan jangka panjang.</p>
+                            <a href="#" class="filled-button">Selengkapnya</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="fun-facts">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="left-content">
+                        <span>Solusi terbaik untuk bisnis Anda</span>
+                        <h2>Solusi kami untuk <em>pertumbuhan bisnis</em></h2>
+                        <p>Kami menyediakan berbagai solusi keuangan yang dirancang khusus untuk membantu bisnis Anda berkembang. Dengan pengalaman dan keahlian yang telah terbukti, kami siap menjadi partner terpercaya Anda.</p>
+                        <a href="#" class="filled-button">Selengkapnya</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="count-area-content">
+                                <div class="count-digit">945</div>
+                                <div class="count-title">Jam Kerja</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="count-area-content">
+                                <div class="count-digit">1280</div>
+                                <div class="count-title">Ulasan Positif</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="count-area-content">
+                                <div class="count-digit">578</div>
+                                <div class="count-title">Proyek Selesai</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="count-area-content">
+                                <div class="count-digit">26</div>
+                                <div class="count-title">Penghargaan</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="more-info" id="about">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="left-image">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800" alt="">
+                    </div>
+                </div>
+                <div class="col-md-6 align-self-center">
+                    <div class="right-content">
+                        <span>Siapa Kami</span>
+                        <h2>Kenali lebih jauh <em>perusahaan kami</em></h2>
+                        <p>Kami adalah perusahaan konsultan keuangan terpercaya dengan pengalaman lebih dari 20 tahun dalam industri. Tim profesional kami terdiri dari ahli keuangan, akuntan bersertifikat, dan analis pasar yang berpengalaman.</p>
+                        <a href="#" class="filled-button">Selengkapnya</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-information" id="contact">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Hubungi <em>Kami</em></h2>
+                <span>jangan ragu untuk menghubungi kami sekarang!</span>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="contact-item">
+                        <i class="fa fa-phone"></i>
+                        <h4>Telepon</h4>
+                        <p>Hubungi kami untuk konsultasi gratis dan informasi lebih lanjut.</p>
+                        <a href="#">0821-8800-1234</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-item">
+                        <i class="fa fa-envelope"></i>
+                        <h4>Email</h4>
+                        <p>Kirimkan email kepada kami untuk pertanyaan atau kerjasama.</p>
+                        <a href="#">info@perusahaan.com</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-item">
+                        <i class="fa fa-map-marker"></i>
+                        <h4>Lokasi</h4>
+                        <p>Jl. Gunung Baru No.1234<br>Taman Hutan, TH 11220</p>
+                        <a href="#">Lihat di Google Maps</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p>Powered by Kelompok 2</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelector('.navbar-toggler').addEventListener('click', function() {
+            document.getElementById('navbarResponsive').classList.toggle('show');
+        });
+    </script>
+</body>
+</html>

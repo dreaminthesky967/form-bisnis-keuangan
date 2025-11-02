@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard - Bisnis Keuangan</title>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f6fa;
+        }
+
+        .navbar-admin {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: 700;
+            font-size: 24px;
+        }
+
+        .navbar-admin .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .navbar-admin .nav-link:hover {
+            color: #fff !important;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #4070f4 0%, #2c5dd8 100%);
+            padding: 40px 0;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        .admin-header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .admin-header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+
+        .stats-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .stats-card i {
+            font-size: 40px;
+            color: #4070f4;
+            margin-bottom: 15px;
+        }
+
+        .stats-card h3 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c5dd8;
+            margin: 10px 0;
+        }
+
+        .stats-card p {
+            color: #666;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .table-container {
+            background: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .table-container h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .table {
+            margin: 0;
+        }
+
+        .table thead th {
+            background: #f8f9fa;
+            border: none;
+            color: #333;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            padding: 15px;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge-gender {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-male {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge-female {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        .badge-others {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .btn-view {
+            background: #4070f4;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-view:hover {
+            background: #2c5dd8;
+            transform: translateY(-2px);
+        }
+
+        .btn-download {
+            background: #28a745;
+            color: #fff;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 12px;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-download:hover {
+            background: #218838;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .modal-body {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .detail-group {
+            margin-bottom: 20px;
+        }
+
+        .detail-group label {
+            font-weight: 600;
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .detail-group p {
+            color: #666;
+            margin: 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            .table-container {
+                padding: 15px;
+                overflow-x: auto;
+            }
+            .admin-header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-admin">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('admin') }}">
+                <i class="fa fa-dashboard"></i> Admin Panel
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span style="color: #fff;">☰</span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">
+                            <i class="fa fa-home"></i> Beranda
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('logout') }}">
+                            <i class="fa fa-sign-out"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-header">
+        <div class="container">
+            <h1>Dashboard Admin</h1>
+            <p>Selamat datang, {{ user.fullname }}! Kelola lamaran kerja yang masuk.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'info' if category == 'info' else 'danger' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="stats-card">
+                    <i class="fa fa-file-text-o"></i>
+                    <h3>{{ applications|length }}</h3>
+                    <p>Total Lamaran</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card">
+                    <i class="fa fa-users"></i>
+                    <h3>{{ applications|length }}</h3>
+                    <p>Pelamar Aktif</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card">
+                    <i class="fa fa-briefcase"></i>
+                    <h3>{{ applications|map(attribute='position')|unique|list|length }}</h3>
+                    <p>Posisi Tersedia</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <h2><i class="fa fa-list"></i> Daftar Lamaran Kerja</h2>
+            
+            {% if applications %}
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>Gender</th>
+                            <th>Posisi</th>
+                            <th>Tanggal</th>
+                            <th>Resume</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for app in applications %}
+                        <tr>
+                            <td><strong>#{{ app.id }}</strong></td>
+                            <td>{{ app.first_name }} {{ app.last_name }}</td>
+                            <td>{{ app.email }}</td>
+                            <td>
+                                <span class="badge-gender badge-{{ app.gender }}">
+                                    {{ 'Laki-laki' if app.gender == 'male' else 'Perempuan' if app.gender == 'female' else 'Lainnya' }}
+                                </span>
+                            </td>
+                            <td><strong>{{ app.position }}</strong></td>
+                            <td>{{ app.created_at[:10] if app.created_at else '-' }}</td>
+                            <td>
+                                {% if app.resume_filename %}
+                                <a href="{{ url_for('static', filename='uploads/' + app.resume_filename) }}" 
+                                   class="btn-download" 
+                                   target="_blank">
+                                    <i class="fa fa-download"></i> Download
+                                </a>
+                                {% else %}
+                                <span style="color: #999;">-</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <button class="btn-view" 
+                                        data-toggle="modal" 
+                                        data-target="#detailModal{{ app.id }}">
+                                    <i class="fa fa-eye"></i> Lihat
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- Modal Detail -->
+                        <div class="modal fade" id="detailModal{{ app.id }}" tabindex="-1">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header" style="background: linear-gradient(135deg, #4070f4 0%, #2c5dd8 100%); color: #fff;">
+                                        <h5 class="modal-title">Detail Lamaran #{{ app.id }}</h5>
+                                        <button type="button" class="close" data-dismiss="modal" style="color: #fff;">
+                                            <span>&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="detail-group">
+                                                    <label><i class="fa fa-user"></i> Nama Lengkap</label>
+                                                    <p>{{ app.first_name }} {{ app.last_name }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="detail-group">
+                                                    <label><i class="fa fa-envelope"></i> Email</label>
+                                                    <p>{{ app.email }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="detail-group">
+                                                    <label><i class="fa fa-phone"></i> Telepon</label>
+                                                    <p>{{ app.phone }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="detail-group">
+                                                    <label><i class="fa fa-venus-mars"></i> Jenis Kelamin</label>
+                                                    <p>{{ 'Laki-laki' if app.gender == 'male' else 'Perempuan' if app.gender == 'female' else 'Lainnya' }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="detail-group">
+                                                    <label><i class="fa fa-briefcase"></i> Posisi</label>
+                                                    <p>{{ app.position }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="detail-group">
+                                                    <label><i class="fa fa-calendar"></i> Mulai Kerja</label>
+                                                    <p>{{ app.start_date }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="detail-group">
+                                                    <label><i class="fa fa-map-marker"></i> Alamat</label>
+                                                    <p>{{ app.address }}{% if app.address2 %}, {{ app.address2 }}{% endif %}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="detail-group">
+                                                    <label><i class="fa fa-file-text"></i> Surat Lamaran</label>
+                                                    <p style="white-space: pre-wrap;">{{ app.message }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        {% if app.resume_filename %}
+                                        <a href="{{ url_for('static', filename='uploads/' + app.resume_filename) }}" 
+                                           class="btn btn-success" 
+                                           target="_blank">
+                                            <i class="fa fa-download"></i> Download Resume
+                                        </a>
+                                        {% endif %}
+                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fa fa-inbox"></i>
+                <h4>Belum Ada Lamaran</h4>
+                <p>Belum ada lamaran kerja yang masuk. Data akan muncul di sini.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        setTimeout(function() {
+            $('.alert').fadeOut('slow');
+        }, 5000);
+    </script>
+</body>
+</html>

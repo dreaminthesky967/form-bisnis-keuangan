@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title or 'Flask Web' }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pastikan Anda memiliki file 'script.js' di folder 'static/js/' -->
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body class="bg-gray-100">
+
+  <div class="flex h-screen overflow-hidden">
+    <!-- 
+      Sidebar (Menu Samping)
+      Warna diubah dari bg-gray-800 menjadi bg-blue-800
+    -->
+    <aside id="sidebar" class="w-64 bg-blue-800 text-white p-6 fixed md:relative h-full z-20 -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+      <h2 class="text-2xl font-bold mb-8">Proyek Web</h2>
+      <nav>
+        <ul class="space-y-4">
+          {% if user %}
+            <!-- Tampilan Nama Pengguna (Pindah ke Atas) -->
+            <li class="pb-4 mb-4 border-b border-blue-700"><span class="text-blue-300 text-sm font-semibold">Halo, {{ user.fullname }}</span></li>
+          {% endif %}
+          
+          <li><a href="{{ url_for('index') }}" class="block p-2 rounded hover:bg-blue-700">Home</a></li>
+          
+          {% if user %}
+            <!-- Jika user sudah login -->
+            <li><a href="{{ url_for('order') }}" class="block p-2 rounded hover:bg-blue-700">Formulir Lamaran</a></li>
+            {% if user.role == 'admin' %}
+              <li><a href="{{ url_for('admin') }}" class="block p-2 rounded hover:bg-blue-700">Admin</a></li>
+            {% endif %}
+            
+            <!-- Link Logout -->
+            <li><a href="{{ url_for('logout') }}" class="block p-2 rounded hover:bg-blue-700 font-semibold">Logout</a></li>
+          {% else %}
+            <!-- Jika user belum login -->
+            <li><a href="{{ url_for('login') }}" class="block p-2 rounded hover:bg-blue-700">Login</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </aside>
+    
+    <!-- Area Konten Utama -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+      
+      <!-- Top bar (Hanya untuk tombol menu mobile) -->
+      <header class="bg-white shadow-md md:hidden p-4 flex justify-between items-center">
+        <!-- Tombol menu sekarang memanggil fungsi untuk sidebar -->
+        <div class="font-bold text-xl text-gray-800">Proyek Web</div>
+        <button id="sidebar-btn" class="text-gray-800 px-2 py-1 rounded hover:bg-gray-200">☰</button>
+      </header>
+      
+      <!-- Konten -->
+      <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-4 md:p-6">
+        
+        <!-- BLOK NOTIFIKASI (Flash Message) -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              {% set color = 'green' if category == 'success' else ('red' if category == 'danger' else 'blue') %}
+              <div class="p-4 mb-4 rounded-md bg-{{color}}-100 text-{{color}}-800 border border-{{color}}-300">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        <!-- AKHIR BLOK NOTIFIKASI -->
+        
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
